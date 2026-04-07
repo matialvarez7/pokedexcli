@@ -17,7 +17,16 @@ func main() {
 		}
 
 		input := scanner.Text()
-		cleanInput := cleanInput(input)
-		fmt.Printf("Your command was: %s\n", cleanInput[0])
+		selectedCommand, ok := getCommands()[input]
+		if !ok {
+			fmt.Println("Unknown command")
+			continue
+		} else {
+			err := selectedCommand.callback()
+			if err != nil {
+				fmt.Println(err)
+			}
+			continue
+		}
 	}
 }
