@@ -2,6 +2,8 @@ package main
 
 import (
 	"strings"
+
+	"github.com/matialvarez7/pokedexcli/internal/pokeapi"
 )
 
 func cleanInput(text string) []string {
@@ -17,8 +19,9 @@ type cliCommand struct {
 }
 
 type config struct {
-	Next     string
-	Previous string
+	pokeapiClient pokeapi.Client
+	Next          *string
+	Previous      *string
 }
 
 func getCommands() map[string]cliCommand {
