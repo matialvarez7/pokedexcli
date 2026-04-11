@@ -7,6 +7,7 @@ import (
 )
 
 func main() {
+	cfg := &config{}
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
@@ -22,7 +23,7 @@ func main() {
 			fmt.Println("Unknown command")
 			continue
 		} else {
-			err := selectedCommand.callback()
+			err := selectedCommand.callback(cfg)
 			if err != nil {
 				fmt.Println(err)
 			}
