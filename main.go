@@ -4,10 +4,17 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"time"
+
+	"github.com/matialvarez7/pokedexcli/internal/pokeapi"
 )
 
 func main() {
-	cfg := &config{}
+	timeout := 5 * time.Second
+	cacheInterval := 5 * time.Minute
+	cfg := &config{
+		pokeapiClient: pokeapi.NewClient(timeout, cacheInterval),
+	}
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
