@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-func commandMapB(cfg *config) error {
+func commandMapB(cfg *config, args ...string) error {
 	if cfg.Previous == nil {
 		return errors.New("you're on the first page")
 	}

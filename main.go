@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/matialvarez7/pokedexcli/internal/pokeapi"
@@ -25,12 +26,13 @@ func main() {
 		}
 
 		input := scanner.Text()
-		selectedCommand, ok := getCommands()[input]
+		args := strings.Fields(strings.ToLower(input))
+		selectedCommand, ok := getCommands()[args[0]]
 		if !ok {
 			fmt.Println("Unknown command")
 			continue
 		} else {
-			err := selectedCommand.callback(cfg)
+			err := selectedCommand.callback(cfg, args[1:]...)
 			if err != nil {
 				fmt.Println(err)
 			}

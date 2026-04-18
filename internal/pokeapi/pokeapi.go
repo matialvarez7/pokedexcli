@@ -20,7 +20,7 @@ func (c *Client) ListLocations(pageURL *string) (LocationArea, error) {
 
 	data, ok := c.cache.Get(url)
 	if ok {
-		log.Println("Se està usando el cache")
+		log.Println("Se está usando el cache")
 		locationsResp := LocationArea{}
 		err := json.Unmarshal(data, &locationsResp)
 		if err != nil {
@@ -55,4 +55,47 @@ func (c *Client) ListLocations(pageURL *string) (LocationArea, error) {
 	}
 
 	return locationsResp, nil
+}
+
+func (c *Client) PokemonEncounters(locationName string) ([]PokemonEncounters, error) {
+
+	url := baseURL + "/location-area/" + locationName
+
+	data, ok := c.cache.Get(url)
+	if ok {
+		log.Println("Se está usando el cache")
+		locationAreaData := LocationAreaData{}
+		err := json.Unmarshal(data, &locationAreaData)
+		if err != nil {
+			return nil, err
+		}
+
+		return locationAreaData.PokemonEncounters, nil
+	}
+
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+
+	data, err = io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+
+	c.cache.Add(url, data)
+
+	locationAreaData := LocationAreaData{}
+	err = json.Unmarshal(data, &locationAreaData)
+	if err != nil {
+		return nil, err
+	}
+
+	return locationAreaData.PokemonEncounters, nil
 }
