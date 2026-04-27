@@ -99,3 +99,46 @@ func (c *Client) PokemonEncounters(locationName string) ([]PokemonEncounters, er
 
 	return locationAreaData.PokemonEncounters, nil
 }
+
+func (c *Client) PokemonInfo(name string) (PokemonInfo, error) {
+	url := baseURL + "/pokemon/" + name
+
+	data, ok := c.cache.Get(url)
+	if ok {
+		log.Println("Se está usando el cache")
+		pokemonInfo := PokemonInfo{}
+		err := json.Unmarshal(data, &pokemonInfo)
+		if err != nil {
+			return PokemonInfo{}, err
+		}
+
+		return pokemonInfo, nil
+	}
+
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		return PokemonInfo{}, err
+	}
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return PokemonInfo{}, err
+	}
+	defer resp.Body.Close()
+
+	data, err = io.ReadAll(resp.Body)
+	if err != nil {
+		return PokemonInfo{}, err
+	}
+
+	c.cache.Add(url, data)
+
+	var pokemonInfo PokemonInfo
+	err = json.Unmarshal(data, &pokemonInfo)
+	if err != nil {
+		return PokemonInfo{}, err
+	}
+
+	return pokemonInfo, nil
+
+}

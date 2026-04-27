@@ -15,6 +15,7 @@ func main() {
 	cacheInterval := 5 * time.Minute
 	cfg := &config{
 		pokeapiClient: pokeapi.NewClient(timeout, cacheInterval),
+		caughtPokemon: map[string]pokeapi.PokemonInfo{},
 	}
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
